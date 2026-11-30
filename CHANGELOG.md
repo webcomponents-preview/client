@@ -1,5 +1,7 @@
 # <img align="left" src="https://github.com/webcomponents-preview/client/raw/main/src/assets/icons/logo.svg" alt="WCP Logo" height="43px"> Web Components Preview
 
+## [0.10.5](https://github.com/webcomponents-preview/client/compare/0.10.4...0.10.5) (2026-11-30)
+
 ## [0.10.4](https://github.com/webcomponents-preview/client/compare/0.10.3...0.10.4) (2025-12-21)
 
 
