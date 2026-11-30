@@ -39,11 +39,7 @@ export interface GenericField<T> {
 }
 
 export type Field =
-  | GenericField<boolean>
-  | GenericField<number>
-  | GenericField<string>
-  | GenericField<[]>
-  | GenericField<unknown>;
+  GenericField<boolean> | GenericField<number> | GenericField<string> | GenericField<[]> | GenericField<unknown>;
 
 export type Slot = {
   /**

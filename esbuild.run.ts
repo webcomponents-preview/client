@@ -4,12 +4,14 @@ import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
 import autoprefixer from 'autoprefixer';
+import ICONS from 'css.gg/icons/icons.json' with { type: 'json' };
 import type { BuildOptions } from 'esbuild';
 import { build, context } from 'esbuild';
 import copyPlugin from 'esbuild-copy-static-files';
 import { sassPlugin } from 'esbuild-sass-plugin';
 import postcss from 'postcss';
 import postcssPresetEnv from 'postcss-preset-env';
+import type { Importer } from 'sass';
 
 import BREAKPOINTS from './breakpoints.json' with { type: 'json' };
 import { createServer } from './esbuild.server.js';
@@ -54,6 +56,20 @@ const importMapper = (path: string): string => {
     return resolve(path.replace(/^.*@\/?/, './src/'));
   }
   return path;
+};
+
+// css.gg ships its icon styles only inside the json since 2.1.4, so the stylesheet is assembled here
+const cssGgIcons: Importer<'async'> = {
+  // the json itself is the canonical url, as the sass plugin watches loaded files by path
+  canonicalize: url =>
+    url === 'css.gg/icons/icons.css' ? new URL(import.meta.resolve('css.gg/icons/icons.json')) : null,
+  load: () => ({
+    contents: Object.values(ICONS)
+      .flat()
+      .map(({ css }) => css)
+      .join('\n'),
+    syntax: 'css',
+  }),
 };
 
 // parse cli arguments
@@ -112,6 +128,7 @@ ${Object.entries(BREAKPOINTS).reduce((acc, [key, value]) => `${acc}  ${key}: ${v
       filter: /\.css$/,
       precompile,
       importMapper,
+      importers: [cssGgIcons],
       transform,
     }),
     sassPlugin({
@@ -119,12 +136,14 @@ ${Object.entries(BREAKPOINTS).reduce((acc, [key, value]) => `${acc}  ${key}: ${v
       filter: /\.(component|mixin|plugin)\.scss$/,
       precompile,
       importMapper,
+      importers: [cssGgIcons],
       transform,
     }),
     sassPlugin({
       type: 'css',
       precompile,
       importMapper,
+      importers: [cssGgIcons],
       transform,
     }),
 

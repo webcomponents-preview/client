@@ -51,15 +51,17 @@ export class StageReadme extends ColorSchemable(LitElement) implements StagePlug
   // without ShadowDOM, we need to manually inject the styles
   protected override render(): TemplateResult {
     return html`
-      ${this.available
-        ? html`
-            <wcp-readme
-              add-code-preview
-              preview-tag-name="${ifDefined(this._element?.tagName)}"
-              markdown="${this._element?.readme ?? ''}"
-            ></wcp-readme>
-          `
-        : nothing}
+      ${
+        this.available
+          ? html`
+              <wcp-readme
+                add-code-preview
+                preview-tag-name="${ifDefined(this._element?.tagName)}"
+                markdown="${this._element?.readme ?? ''}"
+              ></wcp-readme>
+            `
+          : nothing
+      }
     `;
   }
 }

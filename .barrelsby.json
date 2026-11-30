@@ -2,7 +2,7 @@
   "directory": "src",
   "delete": true,
   "flat": true,
-  "include": ["components", "plugins", "utils"],
+  "include": ["components", "mixins", "parsers", "plugins", "utils"],
   "exclude": [".*\\.test\\.ts$"],
   "singleQuotes": true
 }
