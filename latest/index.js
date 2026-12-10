@@ -2,9 +2,9 @@
 if (!window.wcp) window.wcp = {};
 
 // set WCP version globally
-if (window.wcp.version !== undefined && window.wcp.version !== '0.10.5') {
-  console.warn('[wcp] 0.10.5: Another version (' + window.wcp.version + ') has already been loaded.');
-} else window.wcp.version = '0.10.5';
+if (window.wcp.version !== undefined && window.wcp.version !== '0.10.6') {
+  console.warn('[wcp] 0.10.6: Another version (' + window.wcp.version + ') has already been loaded.');
+} else window.wcp.version = '0.10.6';
 
 // set breakpoints globally
 window.wcp.breakpoints = {
